@@ -4,9 +4,6 @@
 
 Single-instance Asset AI Copilot runtime
 
-Edit this README's source in `README.md.gotmpl`, then regenerate from the
-repository root with `helm-docs --chart-search-root charts/ --skip-version-footer`.
-
 Single-instance pilot of the existing AgentOS backend. This does not deploy the
 frontend, Keycloak, model services or either MCP server. It does not implement
 the PostgreSQL/shared-session architecture or the US0 business audit trail.
