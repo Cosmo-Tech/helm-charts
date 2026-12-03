@@ -426,6 +426,17 @@ entries:
     urls:
     - https://github.com/Cosmo-Tech/helm-chart/releases/download/cosmotech-api-0.0.1/cosmotech-api-0.0.1.tgz
     version: 0.0.1
+  cosmotech-asset-data-layer-api:
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-03T16:29:06.944550947Z"
+    description: A Helm chart for the Cosmo Tech Asset Data Layer API
+    digest: 6186f021893eaca6171fd191cf7f00cbd24003e915172bf5dbf7cd462675dfe4
+    name: cosmotech-asset-data-layer-api
+    type: application
+    urls:
+    - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-asset-data-layer-api-1.0.0/cosmotech-asset-data-layer-api-1.0.0.tgz
+    version: 1.0.0
   cosmotech-business-webapp:
   - apiVersion: v2
     created: "2026-10-28T10:57:38.106961876Z"
@@ -628,4 +639,4 @@ entries:
     urls:
     - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-modeling-api-0.1.0/cosmotech-modeling-api-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-27T13:57:05.881009624Z"
+generated: "2026-12-03T16:29:06.944667742Z"
