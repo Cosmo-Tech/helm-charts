@@ -426,6 +426,17 @@ entries:
     urls:
     - https://github.com/Cosmo-Tech/helm-chart/releases/download/cosmotech-api-0.0.1/cosmotech-api-0.0.1.tgz
     version: 0.0.1
+  cosmotech-asset-agentic-app:
+  - apiVersion: v2
+    appVersion: 0.2.0
+    created: "2026-12-04T10:04:21.218091627Z"
+    description: Single-instance Asset AI Copilot runtime
+    digest: a44fc71eab2fea02068dd57494da21fc0a18d233fe8ba9f1393140b73729f4c1
+    name: cosmotech-asset-agentic-app
+    type: application
+    urls:
+    - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-asset-agentic-app-0.2.0/cosmotech-asset-agentic-app-0.2.0.tgz
+    version: 0.2.0
   cosmotech-asset-data-layer-api:
   - apiVersion: v2
     appVersion: 1.0.0
@@ -639,4 +650,4 @@ entries:
     urls:
     - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-modeling-api-0.1.0/cosmotech-modeling-api-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T16:29:06.944667742Z"
+generated: "2026-12-04T10:04:21.21818636Z"
