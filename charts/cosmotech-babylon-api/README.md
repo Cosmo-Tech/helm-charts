@@ -53,5 +53,5 @@ helm install babylon-api charts/cosmotech-babylon-api \
 | service.port | int | `80` | Service port |
 | service.type | string | `"ClusterIP"` | Service type |
 | tolerations | list | `[]` | Tolerations (API pod AND worker Jobs). Empty = none. |
-| worker.secretName | string | `""` | Name of an existing Secret injected in the worker Jobs with `envFrom` (e.g. BABYLON_API_GIT_TOKEN ...). Empty = none. |
+| worker.secretName | string | `""` | Name of an existing Secret injected in the worker Jobs with `envFrom` (e.g. BABYLON_API_GIT_TOKEN, Keycloak client secret...). Empty = none. |
 | worker.serviceAccountName | string | `"cosmotech-babylon-worker"` | ServiceAccount name used by the worker Jobs |
