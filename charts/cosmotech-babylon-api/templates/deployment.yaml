@@ -6,6 +6,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "cosmotech-babylon-api.fullname" . }}
+  namespace: {{ .Release.Namespace }}
   labels:
     {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
 spec:
