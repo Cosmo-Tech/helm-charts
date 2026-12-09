@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
+# SPDX-License-Identifier: MIT
+
+# -- Override the chart name
+nameOverride: ""
+# -- Override the fully qualified app name
+fullnameOverride: ""
+
+# -- Image used by the API Deployment AND by the worker Jobs (same image, different command)
+image:
+  # -- Image repository
+  repository: registry.cosmotech.com/product/cosmotech-babylon-api
+  # -- Image tag (defaults to .Chart.AppVersion)
+  tag: ""
+  # -- Image pull policy
+  pullPolicy: IfNotPresent
+  # -- Existing docker-registry Secret used to pull the image (also used by worker Jobs)
+  pullSecret: ""
+
+# -- Number of replicas for the Babylon API Deployment
+replicaCount: 1
+
+# -- Comma-separated list of git hosts the API accepts in `repository.url`
+allowedGitHosts: github.com
+
+api:
+  # -- ServiceAccount name used by the Babylon API Deployment
+  serviceAccountName: cosmotech-babylon-api
+
+worker:
+  # -- ServiceAccount name used by the worker Jobs
+  serviceAccountName: cosmotech-babylon-worker
+  # -- Name of an existing Secret injected in the worker Jobs with `envFrom`
+  # (e.g. BABYLON_API_GIT_TOKEN, Keycloak client secret...). Empty = none.
+  secretName: ""
+
+# -- Network policy label (`networking/traffic-allowed: "yes"`) on pods
+networkPolicy:
+  enabled: true
+
+service:
+  # -- Service type
+  type: ClusterIP
+  # -- Service port
+  port: 80
+
+# -- Container resources
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+    ephemeral-storage: 50Mi
+  limits:
+    memory: 256Mi
+    ephemeral-storage: 2Gi
+
+# -- Node selector (API pod AND worker Jobs)
+nodeSelector: {}
+
+# -- Tolerations (API pod AND worker Jobs). Empty = none.
+tolerations: []
+
+# -- Security context injected at pod level
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+# -- Security context injected at container level
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL

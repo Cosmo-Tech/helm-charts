@@ -1,0 +1,39 @@
+{{- /*
+SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
+SPDX-License-Identifier: MIT
+*/ -}}
+{{ template "chart.header" . }}
+{{ template "chart.deprecationWarning" . }}
+
+{{ template "chart.badgesSection" . }}
+
+{{ template "chart.description" . }}
+
+HTTP API that runs Babylon `apply` / `destroy` operations as Kubernetes Jobs.
+The release namespace is the tenant: every operation targets this namespace.
+
+## Architecture
+
+The chart deploys:
+
+| Resource | Purpose |
+| --- | --- |
+| `Deployment` | The Babylon API (port `8000`, health probe on `/healthz`). |
+| `Service` | In-cluster access to the API (no Ingress). |
+| `ServiceAccount` (api) | Used by the API: only submits and watches its worker Jobs. |
+| `ServiceAccount` (worker) | Used by the worker Jobs: holds the tenant lock (Leases) and does the real Babylon work. |
+| `Role` / `RoleBinding` x2 | Least-privilege RBAC for each identity. |
+
+The worker Jobs use the same image as the API, with the same pull secret,
+node selector and tolerations.
+
+## Install
+
+```bash
+helm install babylon-api charts/cosmotech-babylon-api \
+  --namespace ${NAMESPACE} \
+  --set image.pullSecret=<pullsecret> \
+  --set worker.secretName=<secretname>
+```
+
+{{ template "chart.valuesSection" . }}

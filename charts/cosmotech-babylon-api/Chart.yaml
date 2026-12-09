@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
+# SPDX-License-Identifier: MIT
+apiVersion: v2
+name: cosmotech-babylon-api
+description: Cosmo Tech Babylon API
+type: application
+version: 0.1.0
+# The appVersion must always match the Babylon version
+appVersion: "5.5.7"

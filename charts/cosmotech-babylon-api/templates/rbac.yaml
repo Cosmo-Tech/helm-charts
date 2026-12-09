@@ -1,0 +1,92 @@
+{{/*
+SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
+SPDX-License-Identifier: MIT
+*/}}
+{{- /*
+Least privilege, two identities:
+  - api    : only submits and watches its Jobs.
+  - worker : holds the tenant lock (Leases) and does the real Babylon work.
+*/ -}}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.api.serviceAccountName }}
+  labels:
+    {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.worker.serviceAccountName }}
+  labels:
+    {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "cosmotech-babylon-api.fullname" . }}
+  labels:
+    {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [batch]          # POST /apply|/destroy creates a Job; 409 check and GET /operations list them
+    resources: [jobs]
+    verbs: [create, list, get]
+  - apiGroups: [""]             # GET /operations reads the worker result (pod termination message)
+    resources: [pods]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "cosmotech-babylon-api.fullname" . }}
+  labels:
+    {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "cosmotech-babylon-api.fullname" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Values.api.serviceAccountName }}
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ include "cosmotech-babylon-api.fullname" . }}-worker
+  labels:
+    {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
+rules:
+  - apiGroups: [coordination.k8s.io]   # one Lease per (context, tenant)
+    resources: [leases]
+    verbs: [get, create, update, delete]
+  - apiGroups: [""]             # remote state (babylon-state-*) secret
+    resources: [secrets]
+    verbs: [get, list, create, update, delete]
+  - apiGroups: [""]             # scripts mounted in workspace Jobs
+    resources: [configmaps]
+    verbs: [create, update, delete]
+  - apiGroups: [""]             # discovery of in-cluster services (API / database endpoints)
+    resources: [services]
+    verbs: [list]
+  - apiGroups: [batch]          # workspace init/destroy Jobs launched by Babylon
+    resources: [jobs, jobs/status]
+    verbs: [create, get]
+  - apiGroups: [""]             # `kubectl logs job/...` on those Jobs
+    resources: [pods, pods/log]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "cosmotech-babylon-api.fullname" . }}-worker
+  labels:
+    {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "cosmotech-babylon-api.fullname" . }}-worker
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Values.worker.serviceAccountName }}
+    namespace: {{ .Release.Namespace }}
