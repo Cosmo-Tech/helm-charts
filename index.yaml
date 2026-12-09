@@ -458,6 +458,17 @@ entries:
     urls:
     - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-asset-data-layer-api-1.0.0/cosmotech-asset-data-layer-api-1.0.0.tgz
     version: 1.0.0
+  cosmotech-babylon-api:
+  - apiVersion: v2
+    appVersion: 5.5.7
+    created: "2026-12-09T15:39:40.003367229Z"
+    description: Cosmo Tech Babylon API
+    digest: a9b2fedb2a92c9215c31afcceac170fd9b3c1187781661c4e98d787fc536aef9
+    name: cosmotech-babylon-api
+    type: application
+    urls:
+    - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-babylon-api-0.1.0/cosmotech-babylon-api-0.1.0.tgz
+    version: 0.1.0
   cosmotech-business-webapp:
   - apiVersion: v2
     created: "2026-10-28T10:57:38.106961876Z"
@@ -660,4 +671,4 @@ entries:
     urls:
     - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-modeling-api-0.1.0/cosmotech-modeling-api-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-07T09:07:16.433783657Z"
+generated: "2026-12-09T15:39:40.003454958Z"
