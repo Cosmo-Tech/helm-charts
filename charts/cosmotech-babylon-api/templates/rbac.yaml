@@ -10,7 +10,7 @@ Least privilege, two identities:
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: {{ include "cosmotech-babylon-api.serviceAccountName" . }}
+  name: {{ .Values.api.serviceAccountName }}
   labels:
     {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
 ---
@@ -47,7 +47,7 @@ roleRef:
   name: {{ include "cosmotech-babylon-api.fullname" . }}
 subjects:
   - kind: ServiceAccount
-    name: {{ include "cosmotech-babylon-api.serviceAccountName" . }}
+    name: {{ .Values.api.serviceAccountName }}
     namespace: {{ .Release.Namespace }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1

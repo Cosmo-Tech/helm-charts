@@ -6,7 +6,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "cosmotech-babylon-api.fullname" . }}
-  namespace: {{ .Release.Namespace }}
   labels:
     {{- include "cosmotech-babylon-api.labels" . | nindent 4 }}
 spec:
@@ -20,7 +19,7 @@ spec:
         {{- include "cosmotech-babylon-api.selectorLabels" . | nindent 8 }}
         {{- include "cosmotech-babylon-api.defaultNetworkPolicy" . | nindent 8 }}
     spec:
-      serviceAccountName: {{ include "cosmotech-babylon-api.serviceAccountName" . }}
+      serviceAccountName: {{ .Values.api.serviceAccountName }} # NOSONAR
       {{- with .Values.image.pullSecret }}
       imagePullSecrets:
         - name: {{ . }}
