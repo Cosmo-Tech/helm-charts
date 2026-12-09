@@ -14,6 +14,7 @@ This repository contains the Cosmo Tech helm charts for deploying various compon
 - [Cosmo Tech Asset Investment Planning API](charts/cosmotech-asset-investment-planning-api)
 - [Cosmo Tech Asset Investment Planning Webapp](charts/cosmotech-asset-investment-planning-webapp)
 - [Cosmo Tech Business Webapp](charts/cosmotech-business-webapp)
+- [Cosmo Tech Babylon API](charts/cosmotech-babylon-api)
 - [Cosmo Tech Copilot API](charts/cosmotech-copilot-api)
 - [Cosmo Tech Gateway](charts/cosmotech-gateway)
 - [Cosmo Tech Kubernetes backup](charts/cosmotech-kubernetes-backup)
