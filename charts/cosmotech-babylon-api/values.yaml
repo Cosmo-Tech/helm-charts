@@ -49,8 +49,10 @@ resources:
   requests:
     cpu: 50m
     memory: 128Mi
+    ephemeral-storage: 50Mi
   limits:
     memory: 256Mi
+    ephemeral-storage: 2Gi
 
 # -- Node selector (API pod AND worker Jobs)
 nodeSelector: {}

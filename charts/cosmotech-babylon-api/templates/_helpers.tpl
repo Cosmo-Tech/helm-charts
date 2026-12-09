@@ -68,3 +68,11 @@ Full image reference (used by the API and the worker Jobs)
 {{- define "cosmotech-babylon-api.image" -}}
 {{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}
 {{- end }}
+
+{{/*
+ServiceAccount name used by the Babylon API to avoid a false positive
+from the SonarQube security scanner.
+*/}}
+{{- define "cosmotech-babylon-api.serviceAccountName" -}}
+{{- .Values.api.serviceAccountName | trunc 63 | trimSuffix "-" }}
+{{- end }}

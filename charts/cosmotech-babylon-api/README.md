@@ -48,7 +48,7 @@ helm install babylon-api charts/cosmotech-babylon-api \
 | nodeSelector | object | `{}` | Node selector (API pod AND worker Jobs) |
 | podSecurityContext | object | `{"fsGroup":65532,"runAsGroup":65532,"runAsNonRoot":true,"runAsUser":65532,"seccompProfile":{"type":"RuntimeDefault"}}` | Security context injected at pod level |
 | replicaCount | int | `1` | Number of replicas for the Babylon API Deployment |
-| resources | object | `{"limits":{"memory":"256Mi"},"requests":{"cpu":"50m","memory":"128Mi"}}` | Container resources |
+| resources | object | `{"limits":{"ephemeral-storage":"2Gi","memory":"256Mi"},"requests":{"cpu":"50m","ephemeral-storage":"50Mi","memory":"128Mi"}}` | Container resources |
 | securityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}` | Security context injected at container level |
 | service.port | int | `80` | Service port |
 | service.type | string | `"ClusterIP"` | Service type |

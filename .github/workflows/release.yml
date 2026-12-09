@@ -15,8 +15,8 @@ on:
           - cosmotech-asset-data-layer-api
           - cosmotech-asset-investment-planning-api
           - cosmotech-asset-investment-planning-webapp
-          - cosmotech-business-webapp
           - cosmotech-babylon-api
+          - cosmotech-business-webapp
           - cosmotech-copilot-api
           - cosmotech-gateway
           - cosmotech-kubernetes-backup
