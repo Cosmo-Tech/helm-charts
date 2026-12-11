@@ -180,7 +180,11 @@ management:
 csm:
   platform:
     api:
+      {{- if empty (trim (default "" (index .Values.config.csm.platform.api "base-url"))) }}
       base-url: "http://{{ include "cosmotech-api.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}{{ include "cosmotech-api.contextPath" . | trimSuffix "/" }}"
+      {{- else }}
+      base-url: {{ index .Values.config.csm.platform.api "base-url" | quote }}
+      {{- end }}
       # API Base Path for OpenAPI-generated controllers.
       # Might conflict with the SpringBoot context path, hence leaving it at the root
       base-path: /
