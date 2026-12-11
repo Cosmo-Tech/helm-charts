@@ -169,6 +169,8 @@ config:
       authorization:
         allowed-tenants: []
       api:
+        # -- Base URL of the API; empty keeps in-cluster URL auto-construction.
+        base-url: ""
         # -- Relative public server URL in OpenAPI (e.g. /tenant/gateway-api); empty keeps automatic detection.
         openApiServerUrl: ""
         mcp:
@@ -180,6 +182,25 @@ config:
           paths-to-exclude: "/path-to-exclude-1,/path-to-exclude-2,/path-to-exclude-3"
           # Enable "Human in the loop" mechanism for mutating mcp endpoints
           required-approval: true
+      s3:
+        # -- Endpoint URL
+        endpointUrl: "http://s3-server:8333"
+        # -- Bucket name
+        bucketName: "changeme"
+        # -- Outputs Bucket name
+        outputsBucketName: "changeme"
+        # -- Credentials: access key id
+        accessKeyId: ""
+        # -- Credentials: secret access key
+        secretAccessKey: ""
+        # -- Storage region
+        region: "eu-west-3"
+        # -- Checksum Validation
+        checksumValidationEnabled: false
+        # -- Presigned URL TTL in minutes
+        presignedUrlTtlMinutes: 15
+        # -- Suffix URL for presigned url
+        presignedUrlSuffix: "/files"
       identityProvider:
         authorizationUrl: "changeme"
         tokenUrl: "changeme"
