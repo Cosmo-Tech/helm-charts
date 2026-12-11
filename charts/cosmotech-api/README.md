@@ -792,6 +792,7 @@ This markdown guide provides a comprehensive walkthrough for deploying the Cosmo
 | autoscaling.minReplicas | int | `1` |  |
 | autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
 | autoscaling.targetMemoryUtilizationPercentage | int | `80` |  |
+| config.csm.platform.api.base-url | string | `""` | Base URL of the API; empty keeps in-cluster URL auto-construction. |
 | config.csm.platform.api.mcp.dashboard-enabled | bool | `false` |  |
 | config.csm.platform.api.mcp.enabled | bool | `false` |  |
 | config.csm.platform.api.mcp.paths-to-exclude | string | `"/path-to-exclude-1,/path-to-exclude-2,/path-to-exclude-3"` |  |
@@ -828,6 +829,15 @@ This markdown guide provides a comprehensive walkthrough for deploying the Cosmo
 | config.csm.platform.identityProvider.tls.bundle | string | `"changeme"` |  |
 | config.csm.platform.identityProvider.tls.enabled | bool | `false` |  |
 | config.csm.platform.identityProvider.tokenUrl | string | `"changeme"` |  |
+| config.csm.platform.s3.accessKeyId | string | `""` | Credentials: access key id |
+| config.csm.platform.s3.bucketName | string | `"changeme"` | Bucket name |
+| config.csm.platform.s3.checksumValidationEnabled | bool | `false` | Checksum Validation |
+| config.csm.platform.s3.endpointUrl | string | `"http://s3-server:8333"` | Endpoint URL |
+| config.csm.platform.s3.outputsBucketName | string | `"changeme"` | Outputs Bucket name |
+| config.csm.platform.s3.presignedUrlSuffix | string | `"/files"` | Suffix URL for presigned url |
+| config.csm.platform.s3.presignedUrlTtlMinutes | int | `15` | Presigned URL TTL in minutes |
+| config.csm.platform.s3.region | string | `"eu-west-3"` | Storage region |
+| config.csm.platform.s3.secretAccessKey | string | `""` | Credentials: secret access key |
 | deploymentStrategy | object | `{"rollingUpdate":{"maxSurge":1,"maxUnavailable":"50%"},"type":"RollingUpdate"}` | Deployment strategy |
 | deploymentStrategy.rollingUpdate.maxSurge | int | `1` | maximum number of Pods that can be created over the desired number of Pods |
 | deploymentStrategy.rollingUpdate.maxUnavailable | string | `"50%"` | maximum number of Pods that can be unavailable during the update process |
