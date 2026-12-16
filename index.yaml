@@ -471,6 +471,18 @@ entries:
     version: 0.1.0
   cosmotech-business-webapp:
   - apiVersion: v2
+    created: "2026-12-16T16:16:57.307113645Z"
+    description: Cosmo Tech Business Web Application
+    digest: 1bac033ce0042cf4f549084e1d26a251355c8610417cbc7a9a8525c38f24b26c
+    home: https://cosmotech.com
+    name: cosmotech-business-webapp
+    sources:
+    - https://github.com/Cosmo-Tech/azure-sample-webapp
+    type: application
+    urls:
+    - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-business-webapp-0.5.0/cosmotech-business-webapp-0.5.0.tgz
+    version: 0.5.0
+  - apiVersion: v2
     created: "2026-10-28T10:57:38.106961876Z"
     description: Cosmo Tech Business Web Application
     digest: bb251548a4705c30fcab99b95ace90f086cdee0ba4964fd670be90d0d175be00
@@ -680,4 +692,4 @@ entries:
     urls:
     - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-modeling-api-0.1.0/cosmotech-modeling-api-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-16T13:46:00.595735563Z"
+generated: "2026-12-16T16:16:57.307374726Z"
