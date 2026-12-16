@@ -1,6 +1,6 @@
 # cosmotech-business-webapp
 
-![Version: 0.4.0](https://img.shields.io/badge/Version-0.4.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.5.0](https://img.shields.io/badge/Version-0.5.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Cosmo Tech Business Web Application
 
@@ -41,6 +41,7 @@ Cosmo Tech Business Web Application
 | superset.superuser.username | string | `""` | Superset user name to use as credentials when calling superset /login endpoint, in order to generate guest tokens for Superset |
 | webapp.contentSecurityPolicy | object | `{}` | CSP to set on the webapp e.g: contentSecurityPolicy:   connect-src:     - '*.mytenantplatform.platform.cosmotech.com'     - https://mytenantplatform.platform.cosmotech.com   frame-src:     - https://superset-mytenantplatform.platform.cosmotech.com |
 | webapp.domainName | string | `""` | domain name to use to host the webapp server (e.g. mytenant.cosmotech.com) |
+| webapp.functions.enabled | bool | `true` | whether to enable the webapp functions deployment |
 | webapp.functions.image.pullPolicy | string | `"Always"` | [policy](https://kubernetes.io/docs/concepts/containers/images/#updating-images) to pull the image |
 | webapp.functions.image.pullSecret | string | `""` | name of the secret containing registry credentials to pull private images (e.g. cosmotech-business-webapp-brewery-registry) |
 | webapp.functions.image.repository | string | `""` | container image to use for webapp functions (e.g. ghcr.io/cosmo-tech/azure-sample-webapp/webapp-functions) |

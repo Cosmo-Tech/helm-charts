@@ -53,6 +53,8 @@ webapp:
       # -- [policy](https://kubernetes.io/docs/concepts/containers/images/#updating-images) to pull the image
       pullPolicy: Always
   functions:
+    # -- whether to enable the webapp functions deployment
+    enabled: true
     # -- node selector for webapp functions deployment
     nodeSelector: {}
     # -- tolerations for webapp functions deployment
