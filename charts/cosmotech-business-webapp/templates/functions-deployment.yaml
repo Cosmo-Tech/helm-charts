@@ -2,6 +2,7 @@
 SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
 SPDX-License-Identifier: MIT
 */}}
+{{- if .Values.webapp.functions.enabled }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -78,3 +79,4 @@ spec:
         envFrom:
         - secretRef:
             name: {{ include "cosmotech-business-webapp.functions-name" . }}-secret
+{{- end }}

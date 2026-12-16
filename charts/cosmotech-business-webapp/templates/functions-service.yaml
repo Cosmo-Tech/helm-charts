@@ -2,6 +2,7 @@
 SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
 SPDX-License-Identifier: MIT
 */}}
+{{- if .Values.webapp.functions.enabled }}
 apiVersion: v1
 kind: Service
 metadata:
@@ -15,3 +16,4 @@ spec:
       protocol: TCP
       port: 8080
       targetPort: 7071
+{{- end }}
