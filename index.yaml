@@ -600,6 +600,15 @@ entries:
     version: 0.0.0
   cosmotech-modeling-api:
   - apiVersion: v2
+    created: "2026-12-16T13:46:00.595636554Z"
+    description: Cosmo Tech Modeling API
+    digest: 9e50c9ea147487900032b7a433d4b97d696de4e99bec03e18ff455cc5bf82739
+    name: cosmotech-modeling-api
+    type: application
+    urls:
+    - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-modeling-api-0.9.0/cosmotech-modeling-api-0.9.0.tgz
+    version: 0.9.0
+  - apiVersion: v2
     created: "2026-10-19T13:50:58.563971248Z"
     description: Cosmo Tech Modeling API
     digest: 7fa9a74ad9939fae8b30252026fad6a39ab08a4b990fd9be4238d79e8c6af221
@@ -671,4 +680,4 @@ entries:
     urls:
     - https://github.com/Cosmo-Tech/helm-charts/releases/download/cosmotech-modeling-api-0.1.0/cosmotech-modeling-api-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-09T15:39:40.003454958Z"
+generated: "2026-12-16T13:46:00.595735563Z"
