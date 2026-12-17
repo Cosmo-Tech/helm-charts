@@ -37,6 +37,7 @@ Cosmo Tech Gateway
 | config.csm.platform.gateway.identityProvider.identity.clientId | string | `"gateway-client-id"` |  |
 | config.csm.platform.gateway.identityProvider.identity.tenantId | string | `"my-tenant-id"` |  |
 | config.csm.platform.gateway.identityProvider.serverBaseUrl | string | `"http://changeme"` |  |
+| config.csm.platform.gateway.mcp.resourceMetadataDefinitions | string | `nil` |  |
 | config.csm.platform.gateway.openApiAggregation.enabled | bool | `true` |  |
 | config.csm.platform.gateway.openApiAggregation.serverUrls | object | `{}` |  |
 | config.csm.platform.gateway.swagger-ui.oauth.scopes | string | `"openid,email,profile"` |  |
