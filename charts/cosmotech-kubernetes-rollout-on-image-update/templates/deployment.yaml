@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "rollout-on-image-update.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate   # never run two watchers at once
+  selector:
+    matchLabels:
+      {{- include "rollout-on-image-update.labels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "rollout-on-image-update.labels" . | nindent 8 }}
+      annotations:
+        # Config is read at startup: roll the pod whenever it changes.
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      serviceAccountName: {{ .Release.Name }}
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: CONFIG_PATH
+              value: /etc/rollout-on-image-update/config.yaml
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            {{- if .Values.registryCredentialsSecret }}
+            - name: DOCKER_CONFIG_PATH
+              value: /etc/rollout-on-image-update/.docker/config.json
+            {{- end }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/rollout-on-image-update
+              readOnly: true
+            {{- if .Values.registryCredentialsSecret }}
+            - name: registry-creds
+              mountPath: /etc/rollout-on-image-update/.docker
+              readOnly: true
+            {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ .Release.Name }}-config
+        {{- if .Values.registryCredentialsSecret }}
+        - name: registry-creds
+          secret:
+            secretName: {{ .Values.registryCredentialsSecret }}
+            items:
+              - key: .dockerconfigjson
+                path: config.json
+        {{- end }}
