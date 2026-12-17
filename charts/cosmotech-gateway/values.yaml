@@ -99,6 +99,9 @@ config:
           identity:
             clientId: "gateway-client-id"
             tenantId: "my-tenant-id"
+        mcp:
+          resourceMetadataDefinitions:
+            #'[/path/mcp]' : "http://localhost:8080/path/.well-known/oauth-protected-resource"
         authorization:
           # Token claim used as principal name.
           principal: preferred_username
