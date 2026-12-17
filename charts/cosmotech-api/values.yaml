@@ -65,12 +65,7 @@ api:
   security:
     # Enable Spring security debugging mode
     debug: false
-  # A Cosmo Tech Helm Release (e.g., latest, vX) is linked to an API Version;
-  # so it must define its own path rules here.
-  # This corresponds to the path under which this service is exposed, if behind a reverse proxy or
-  # load balancer
-  servletContextPath: /
-  # Examples: latest, v1, v2
+  # Examples: latest, X.Y.Z, X.Y.Z-SNAPSHOT
   version: latest
   # Whether or not the API is multi-tenant and should expose the tenant in the URL
   multiTenant: true
@@ -169,10 +164,10 @@ config:
       authorization:
         allowed-tenants: []
       api:
-        # -- Base URL of the API; empty keeps in-cluster URL auto-construction.
+        # -- Base URL of the API (e.g. https://api.cosmotech.com/tenant-id).
         base-url: ""
-        # -- Relative public server URL in OpenAPI (e.g. /tenant/gateway-api); empty keeps automatic detection.
-        openApiServerUrl: ""
+        # -- Relative public server URL (e.g. /run-api)
+        base-path: ""
         mcp:
           # Enable /mcp-ui dashboards
           dashboard-enabled: false

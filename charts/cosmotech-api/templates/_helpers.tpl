@@ -81,26 +81,19 @@ Create Docker secrets so Argo Workflows can pull images from a private container
 
 {{/*
 Context path:
-This path will follow the pattern /{rootName}/{namespace|tenantId}/{apiVersion}
+This path will follow the pattern /{namespace|tenantId}/{base-path}
 E.g:
-- /cosmotech-api/myTenant/v1
-- /cosmotech-api/myTenant/ if apiVersion is set to "latest"
+- /myTenant/run-api if multitenant is true
+- /run-api if multitenant is false
 */}}
 {{- define "cosmotech-api.contextPath" -}}
-{{- if eq .Values.api.version "latest" }}
 {{- if .Values.api.multiTenant }}
-{{- printf "%s/%s/" (printf "%s" .Values.api.servletContextPath | trimSuffix "/" ) .Release.Namespace }}
+{{- printf "/%s/%s" (printf "%s" .Release.Namespace | trimSuffix "/" ) ((printf "%s" (index .Values.config.csm.platform.api "base-path"  | trimSuffix "/" ) ) | trimPrefix "/" ) }}
 {{- else }}
-{{- printf "%s/" (printf "%s" .Values.api.servletContextPath | trimSuffix "/" ) }}
-{{- end }}
-{{- else }}
-{{- if .Values.api.multiTenant }}
-{{- printf "%s/%s/%s/" (printf "%s" .Values.api.servletContextPath | trimSuffix "/" ) .Release.Namespace (printf "%s" .Values.api.version | trimSuffix "/" ) }}
-{{- else }}
-{{- printf "%s/%s/" (printf "%s" .Values.api.servletContextPath | trimSuffix "/" ) (printf "%s" .Values.api.version | trimSuffix "/" ) }}
+{{- printf "/%s" (printf "%s" ((index .Values.config.csm.platform.api "base-path"  | trimSuffix "/") ) | trimPrefix "/" ) }}
 {{- end }}
 {{- end }}
-{{- end }}
+
 
 {{/*
 Location of the persistence data
@@ -180,14 +173,9 @@ management:
 csm:
   platform:
     api:
-      {{- if empty (trim (default "" (index .Values.config.csm.platform.api "base-url"))) }}
-      base-url: "http://{{ include "cosmotech-api.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}{{ include "cosmotech-api.contextPath" . | trimSuffix "/" }}"
-      {{- else }}
       base-url: {{ index .Values.config.csm.platform.api "base-url" | quote }}
-      {{- end }}
       # API Base Path for OpenAPI-generated controllers.
-      # Might conflict with the SpringBoot context path, hence leaving it at the root
-      base-path: /
+      base-path: {{ index .Values.config.csm.platform.api "base-path" | quote }}
     argo:
       {{- if .Values.argo.imageCredentials.registry }}
       image-pull-secrets:

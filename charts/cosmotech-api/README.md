@@ -776,7 +776,6 @@ This markdown guide provides a comprehensive walkthrough for deploying the Cosmo
 | api.serviceMonitor.additionalLabels | object | `{}` |  |
 | api.serviceMonitor.enabled | bool | `true` |  |
 | api.serviceMonitor.namespace | string | `""` |  |
-| api.servletContextPath | string | `"/"` |  |
 | api.tlsTruststore.enabled | bool | `false` |  |
 | api.tlsTruststore.fileName | string | `""` |  |
 | api.tlsTruststore.jksPassword | string | `""` |  |
@@ -792,12 +791,12 @@ This markdown guide provides a comprehensive walkthrough for deploying the Cosmo
 | autoscaling.minReplicas | int | `1` |  |
 | autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
 | autoscaling.targetMemoryUtilizationPercentage | int | `80` |  |
-| config.csm.platform.api.base-url | string | `""` | Base URL of the API; empty keeps in-cluster URL auto-construction. |
+| config.csm.platform.api.base-path | string | `""` | Relative public server URL (e.g. /run-api) |
+| config.csm.platform.api.base-url | string | `""` | Base URL of the API (e.g. https://api.cosmotech.com/tenant-id). |
 | config.csm.platform.api.mcp.dashboard-enabled | bool | `false` |  |
 | config.csm.platform.api.mcp.enabled | bool | `false` |  |
 | config.csm.platform.api.mcp.paths-to-exclude | string | `"/path-to-exclude-1,/path-to-exclude-2,/path-to-exclude-3"` |  |
 | config.csm.platform.api.mcp.required-approval | bool | `true` |  |
-| config.csm.platform.api.openApiServerUrl | string | `""` | Relative public server URL in OpenAPI (e.g. /tenant/gateway-api); empty keeps automatic detection. |
 | config.csm.platform.argo.base-uri | string | `"http://argo-server:2746"` |  |
 | config.csm.platform.argo.workflows.access-modes[0] | string | `"ReadWriteOnce"` | Any in the following list: ReadWriteOnce, ReadOnlyMany, ReadWriteMany, ReadWriteOncePod (K8s 1.22+). |
 | config.csm.platform.argo.workflows.requests.storage | string | `"100Gi"` |  |
