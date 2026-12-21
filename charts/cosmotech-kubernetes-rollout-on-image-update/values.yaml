@@ -28,4 +28,4 @@ resources:
   limits:
     cpu: 40m
     memory: 128Mi
-    ephemeral-storage: 2Gi
+    ephemeral-storage: 100Mi
