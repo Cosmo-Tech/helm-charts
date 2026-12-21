@@ -1,6 +1,6 @@
 image:
   repository: registry.cosmotech.com/product/rollout-on-image-update
-  tag: latest
+  tag: "0.1.0"
   pullPolicy: Always
 
 # Secrets used by the kubelet to pull this tool's own image.
@@ -24,6 +24,8 @@ resources:
   requests:
     cpu: 20m
     memory: 64Mi
+    ephemeral-storage: 50Mi
   limits:
     cpu: 40m
     memory: 128Mi
+    ephemeral-storage: 2Gi

@@ -18,6 +18,7 @@ This repository contains the Cosmo Tech helm charts for deploying various compon
 - [Cosmo Tech Copilot API](charts/cosmotech-copilot-api)
 - [Cosmo Tech Gateway](charts/cosmotech-gateway)
 - [Cosmo Tech Kubernetes backup](charts/cosmotech-kubernetes-backup)
+- [Cosmo Tech Kubernetes rollout on image update](charts/cosmotech-kubernetes-rollout-on-image-update)
 - [Cosmo Tech Kubernetes workload scaler](charts/cosmotech-kubernetes-workload-scaler)
 - [Cosmo Tech Modeling API](charts/cosmotech-modeling-api)
 

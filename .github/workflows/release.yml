@@ -20,6 +20,7 @@ on:
           - cosmotech-copilot-api
           - cosmotech-gateway
           - cosmotech-kubernetes-backup
+          - cosmotech-kubernetes-rollout-on-image-update
           - cosmotech-kubernetes-workload-scaler
           - cosmotech-modeling-api
 
