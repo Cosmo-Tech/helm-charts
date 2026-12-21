@@ -94,6 +94,9 @@ config:
       gateway:
         # This corresponds to the path under which this service is exposed
         contextPath: /
+        error:
+          # Destination of the back link on error pages (absolute URL or root-relative path).
+          back-url: /
         identityProvider:
           serverBaseUrl: "http://changeme"
           identity:

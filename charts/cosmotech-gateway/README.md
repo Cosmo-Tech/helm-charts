@@ -34,6 +34,7 @@ Cosmo Tech Gateway
 | config.csm.platform.gateway.cors.exposed-headers[0] | string | `"Location"` |  |
 | config.csm.platform.gateway.cors.exposed-headers[1] | string | `"WWW-Authenticate"` |  |
 | config.csm.platform.gateway.cors.max-age | int | `3600` |  |
+| config.csm.platform.gateway.error.back-url | string | `"/"` |  |
 | config.csm.platform.gateway.identityProvider.identity.clientId | string | `"gateway-client-id"` |  |
 | config.csm.platform.gateway.identityProvider.identity.tenantId | string | `"my-tenant-id"` |  |
 | config.csm.platform.gateway.identityProvider.serverBaseUrl | string | `"http://changeme"` |  |
