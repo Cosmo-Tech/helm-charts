@@ -54,6 +54,10 @@ ingress:
   tlsSecretName: ""
   annotations: {}
 
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
 resources:
   requests:
     cpu: 250m

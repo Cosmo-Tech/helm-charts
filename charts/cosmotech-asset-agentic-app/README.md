@@ -1,6 +1,6 @@
 # cosmotech-asset-agentic-app
 
-![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.2.0](https://img.shields.io/badge/AppVersion-0.2.0-informational?style=flat-square)
+![Version: 0.3.0](https://img.shields.io/badge/Version-0.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.2.0](https://img.shields.io/badge/AppVersion-0.2.0-informational?style=flat-square)
 
 Single-instance Asset AI Copilot runtime
 
@@ -169,6 +169,7 @@ on deployment.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| affinity | object | `{}` |  |
 | config.AGENT_DEBUG | string | `"false"` |  |
 | config.ASSET_DATA_LAYER_MCP_URL | string | `"https://platform.example.invalid/adl/agentic/mcp/"` |  |
 | config.AZURE_EMBEDDING_API_VERSION | string | `"2024-10-21"` |  |
@@ -193,6 +194,7 @@ on deployment.
 | ingress.host | string | `""` |  |
 | ingress.path | string | `"/"` |  |
 | ingress.tlsSecretName | string | `""` |  |
+| nodeSelector | object | `{}` |  |
 | persistence.existingClaim | string | `""` |  |
 | persistence.size | string | `"10Gi"` |  |
 | persistence.storageClass | string | `nil` |  |
@@ -206,3 +208,4 @@ on deployment.
 | secrets.azureOpenaiApiKeyKey | string | `"AZURE_OPENAI_API_KEY"` |  |
 | secrets.existingSecret | string | `"asset-copilot-secrets"` |  |
 | service.port | int | `7777` |  |
+| tolerations | list | `[]` |  |
