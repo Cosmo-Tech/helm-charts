@@ -92,6 +92,8 @@ config:
   csm:
     platform:
       gateway:
+        # Additional paths allowing anonymous GET requests.
+        additional-public-endpoints: []
         # This corresponds to the path under which this service is exposed
         contextPath: /
         error:
