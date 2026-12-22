@@ -9,6 +9,7 @@ Cosmo Tech Gateway
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
+| config.csm.platform.gateway.additional-public-endpoints | list | `[]` |  |
 | config.csm.platform.gateway.authorization.cookie-name | string | `"SESSION"` |  |
 | config.csm.platform.gateway.authorization.principal | string | `"preferred_username"` |  |
 | config.csm.platform.gateway.configuration.defaultFilters[0] | string | `"TokenRelay="` |  |
