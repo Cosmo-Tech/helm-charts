@@ -1,0 +1,14 @@
+{{/*
+SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
+SPDX-License-Identifier: MIT
+*/}}
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  labels:
+    {{- include "rollout-on-image-update.labels" . | nindent 4 }}
+data:
+  config.yaml: |
+    {{- dict "intervalSeconds" .Values.intervalSeconds "services" .Values.services | toYaml | nindent 4 }}

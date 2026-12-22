@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
+# SPDX-License-Identifier: MIT
+
+image:
+  repository: registry.cosmotech.com/product/rollout-on-image-update
+  tag: "0.1.0"
+  pullPolicy: Always
+
+# Secrets used by the kubelet to pull this tool's own image.
+imagePullSecrets:
+  - name: registry-auth-cosmotech
+
+# docker-registry Secret (key .dockerconfigjson) used to query private
+# registries for digests. Set to "" to only make anonymous registry calls.
+registryCredentialsSecret: registry-auth-cosmotech
+
+# Poll interval and Deployments to watch. They are always looked up in the
+# release namespace (helm install -n <namespace>).
+intervalSeconds: 60
+services:
+  - deployment: cosmotech-asset-data-layer
+  - deployment: cosmotech-business-webapp-server
+  # - deployment: api
+  #   container: api   # optional, defaults to the first container
+
+resources:
+  requests:
+    cpu: 20m
+    memory: 64Mi
+    ephemeral-storage: 50Mi
+  limits:
+    cpu: 40m
+    memory: 128Mi
+    ephemeral-storage: 100Mi

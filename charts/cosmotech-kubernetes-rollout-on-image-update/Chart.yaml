@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright (C) 2022-2026 Cosmo Tech
+# SPDX-License-Identifier: MIT
+apiVersion: v2
+name: cosmotech-kubernetes-rollout-on-image-update
+description: Restarts Deployments in its own namespace when their image tag points to a new digest on the registry.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
